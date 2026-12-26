@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Clock</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .clock-container {
+      background: #1e293b;
+      padding: 2.5rem 3rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      min-width: 340px;
+    }
+    .time {
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.5rem;
+    }
+    .date {
+      font-size: 1.1rem;
+      color: #94a3b8;
+      margin-bottom: 2rem;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: left;
+    }
+    label {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    select {
+      padding: 0.65rem 0.75rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock-container">
+    <div id="time" class="time">00:00:00</div>
+    <div id="date" class="date">Loading date...</div>
+
+    <div class="controls">
+      <label for="timezone-select">Timezone:</label>
+      <select id="timezone-select">
+        <option value="local">Local Time</option>
+        <option value="UTC">UTC</option>
+        <option value="America/New_York">New York (EST/EDT)</option>
+        <option value="America/Chicago">Chicago (CST/CDT)</option>
+        <option value="America/Denver">Denver (MST/MDT)</option>
+        <option value="America/Los_Angeles">Los Angeles (PST/PDT)</option>
+        <option value="Europe/London">London (GMT/BST)</option>
+        <option value="Europe/Paris">Paris (CET/CEST)</option>
+        <option value="Asia/Tokyo">Tokyo (JST)</option>
+        <option value="Asia/Kolkata">India (IST)</option>
+        <option value="Australia/Sydney">Sydney (AEST/AEDT)</option>
+      </select>
+    </div>
+  </div>
+
+  <script>
+    const timeEl = document.getElementById("time");
+    const dateEl = document.getElementById("date");
+    const timezoneSelect = document.getElementById("timezone-select");
+
+    function updateClock() {
+      const now = new Date();
+      const selectedZone = timezoneSelect.value;
+      const timeZoneOption =
+        selectedZone === "local"
+          ? Intl.DateTimeFormat().resolvedOptions().timeZone
+          : selectedZone;
+
+      timeEl.textContent = new Intl.DateTimeFormat("en-US", {
+        timeZone: timeZoneOption,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      }).format(now);
+
+      dateEl.textContent = new Intl.DateTimeFormat("en-US", {
+        timeZone: timeZoneOption,
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      }).format(now);
+    }
+
+    timezoneSelect.addEventListener("change", updateClock);
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
